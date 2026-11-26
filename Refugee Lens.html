@@ -1,0 +1,527 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Refugee Lens</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout concept: the whole site reads as a camera viewfinder. Hero is the framed shot with exposure readouts; sections are labelled frames; the budget is drawn to scale. */
+:root {
+  --bg: #EFF1EE;
+  --surface: #FFFFFF;
+  --fg: #12171B;
+  --muted: #4F5A60;
+  --line: #C4CCCB;
+  --tint: #E3E8E5;
+  --accent: #A65A05;
+  --accent-ink: #FFFFFF;
+  --font-display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1215; --surface: #161C20; --fg: #EDF0EE; --muted: #9AA6AB;
+    --line: #2C363B; --tint: #1B2327; --accent: #F0A03A; --accent-ink: #1A1204;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1215; --surface: #161C20; --fg: #EDF0EE; --muted: #9AA6AB;
+  --line: #2C363B; --tint: #1B2327; --accent: #F0A03A; --accent-ink: #1A1204;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.05; }
+h2 { font-size: clamp(1.9rem, 4.5vw, 3rem); font-weight: 800; font-stretch: 110%; letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.2; }
+p { margin: 0; }
+.mono { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.label { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+.muted { color: var(--muted); }
+
+/* header */
+.site-header { padding-block: 18px; }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 800; font-stretch: 110%; font-size: 1.15rem; text-decoration: none; }
+.brand svg { width: 26px; height: 26px; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.nav a { text-decoration: none; font-size: 0.92rem; color: var(--muted); padding: 4px 0; border-bottom: 2px solid transparent; }
+.nav a:hover { color: var(--fg); border-bottom-color: var(--accent); }
+
+/* hero viewfinder */
+.hero { padding-block: 8px 72px; }
+.finder { position: relative; border: 1px solid var(--line); background: var(--surface); padding: clamp(22px, 4vw, 44px); display: grid; gap: clamp(28px, 6vw, 72px); }
+.finder .c { position: absolute; width: 26px; height: 26px; border-color: var(--fg); border-style: solid; border-width: 0; }
+.finder .tl { top: -1px; left: -1px; border-top-width: 3px; border-left-width: 3px; }
+.finder .tr { top: -1px; right: -1px; border-top-width: 3px; border-right-width: 3px; }
+.finder .bl { bottom: -1px; left: -1px; border-bottom-width: 3px; border-left-width: 3px; }
+.finder .br { bottom: -1px; right: -1px; border-bottom-width: 3px; border-right-width: 3px; }
+.readout { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; color: var(--muted); }
+.rec::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin-right: 8px; }
+.hero-main { position: relative; display: grid; gap: 22px; max-width: 880px; }
+.hero h1 { font-size: clamp(3.2rem, 12vw, 8.5rem); font-weight: 900; font-stretch: 125%; letter-spacing: -0.03em; line-height: 0.92; }
+.hero h1 span { color: var(--accent); }
+.tagline { font-family: var(--font-display); font-size: clamp(1.15rem, 2.6vw, 1.6rem); font-weight: 600; font-stretch: 105%; line-height: 1.2; text-wrap: balance; }
+.lede { font-size: 1.1rem; max-width: 56ch; color: var(--muted); }
+.focus { position: absolute; right: clamp(0px, 2vw, 28px); top: 4px; width: clamp(64px, 12vw, 120px); aspect-ratio: 1; border: 2px solid var(--accent); opacity: 0.9; animation: lock 1.4s cubic-bezier(.2,.8,.2,1) 0.2s both; }
+.focus::before, .focus::after { content: ""; position: absolute; background: var(--accent); }
+.focus::before { left: 50%; top: 30%; bottom: 30%; width: 2px; transform: translateX(-1px); }
+.focus::after { top: 50%; left: 30%; right: 30%; height: 2px; transform: translateY(-1px); }
+@keyframes lock { from { transform: scale(1.6); opacity: 0; } 60% { opacity: 1; } to { transform: scale(1); opacity: 0.9; } }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.btn { display: inline-block; text-decoration: none; font-weight: 600; padding: 13px 22px; border: 2px solid var(--fg); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.ghost:hover { background: var(--fg); color: var(--bg); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px 24px; border-top: 1px solid var(--line); padding-top: 22px; }
+.stat b { display: block; font-family: var(--font-display); font-weight: 800; font-stretch: 112%; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 8px; color: var(--muted); }
+
+/* sections */
+section { padding-block: clamp(56px, 9vw, 104px); border-top: 1px solid var(--line); }
+.sec-head { display: grid; gap: 14px; margin-bottom: clamp(30px, 5vw, 52px); max-width: 780px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 6vw, 80px); align-items: start; }
+.stack { display: grid; gap: 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.chip { font-family: var(--font-mono); font-size: 0.8rem; border: 1px solid var(--line); background: var(--surface); padding: 5px 11px; }
+
+/* activities */
+.frames { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.frame { grid-column: span 2; background: var(--surface); border: 1px solid var(--line); padding: 26px 24px 28px; display: grid; gap: 12px; align-content: start; }
+.frame:nth-child(n+4) { grid-column: span 3; }
+.frame .label { display: flex; justify-content: space-between; }
+.frame p { color: var(--muted); }
+
+/* goal band */
+.goal { font-family: var(--font-display); font-size: clamp(1.5rem, 3.6vw, 2.4rem); font-weight: 700; font-stretch: 105%; line-height: 1.18; text-wrap: balance; max-width: 22em; }
+.objectives { margin: 36px 0 0; padding: 0; list-style: none; display: grid; gap: 0; counter-reset: obj; border-top: 1px solid var(--line); }
+.objectives li { counter-increment: obj; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.objectives li::before { content: counter(obj); font-family: var(--font-mono); color: var(--accent); font-weight: 500; }
+
+/* audience */
+.col h3 { margin-bottom: 14px; }
+.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.plain li { padding-left: 18px; position: relative; }
+.plain li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 2px; background: var(--accent); }
+.note { margin-top: 28px; padding: 18px 20px; background: var(--tint); border-left: 4px solid var(--accent); }
+
+/* timeline film strip */
+.strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); background: var(--surface); }
+.reel { padding: 0 24px 30px; display: grid; gap: 12px; align-content: start; }
+.reel + .reel { border-left: 1px solid var(--line); }
+.holes { height: 22px; margin-inline: -24px; margin-bottom: 8px; background: repeating-linear-gradient(90deg, transparent 0 10px, var(--tint) 10px 22px); border-bottom: 1px solid var(--line); }
+.reel h3 { font-size: 1.6rem; font-weight: 800; font-stretch: 110%; }
+.reel p { color: var(--muted); }
+
+/* sdg */
+.sdgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.sdg { background: var(--surface); border: 1px solid var(--line); padding: 24px; display: grid; gap: 10px; align-content: start; }
+.sdg .n { font-family: var(--font-display); font-weight: 900; font-stretch: 125%; font-size: 3.6rem; line-height: 0.9; color: var(--accent); font-variant-numeric: tabular-nums; }
+.sdg p { color: var(--muted); }
+
+/* budget */
+.budget { background: var(--surface); border: 1px solid var(--line); padding: clamp(18px, 3vw, 34px); display: grid; gap: 30px; }
+.bgroup { display: grid; gap: 10px; }
+.bgroup > header { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; border-bottom: 1px solid var(--fg); padding-bottom: 8px; }
+.bgroup > header h3 { font-size: 1.05rem; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.brow { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr) 88px; gap: 14px; align-items: center; }
+.brow .bar { height: 14px; background: var(--tint); }
+.brow .bar i { display: block; height: 100%; background: var(--accent); }
+.brow .num { text-align: right; }
+.total { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; border-top: 3px solid var(--fg); padding-top: 18px; }
+.total b { font-family: var(--font-display); font-weight: 800; font-stretch: 112%; font-size: clamp(2rem, 5vw, 3rem); line-height: 1; }
+.scale { color: var(--muted); font-size: 0.9rem; }
+
+/* tables as rows */
+.rows { background: var(--surface); border: 1px solid var(--line); }
+.rrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 8px 32px; padding: 16px 22px; border-top: 1px solid var(--line); }
+.rrow:first-child { border-top: 0; }
+.rrow.head { background: var(--tint); font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.rrow b { font-weight: 600; }
+.rrow span { color: var(--muted); }
+
+.cols3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); padding: 22px 24px; display: grid; gap: 8px; align-content: start; }
+.card p { color: var(--muted); }
+.mgrid { columns: 2 300px; column-gap: 40px; }
+.mgrid li { break-inside: avoid; margin-bottom: 10px; }
+
+/* get involved */
+.ask { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
+.fund { background: var(--fg); color: var(--bg); padding: clamp(24px, 4vw, 40px); display: grid; gap: 14px; }
+.fund .label { color: var(--accent); }
+:root[data-theme="dark"] .fund .label { color: var(--accent-ink); }
+.fund b { font-family: var(--font-display); font-weight: 900; font-stretch: 118%; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.fund p { opacity: 0.85; }
+
+footer { border-top: 1px solid var(--line); padding-block: 36px 56px; color: var(--muted); font-size: 0.92rem; }
+footer .wrap { display: grid; gap: 10px; }
+
+@media (max-width: 860px) {
+  .two, .ask { grid-template-columns: minmax(0, 1fr); }
+  .frames { grid-template-columns: minmax(0, 1fr); }
+  .frame, .frame:nth-child(n+4) { grid-column: auto; }
+  .strip { grid-template-columns: minmax(0, 1fr); }
+  .reel + .reel { border-left: 0; border-top: 1px solid var(--line); }
+  .focus { display: none; }
+}
+@media (max-width: 560px) {
+  .brow { grid-template-columns: minmax(0, 1fr) 80px; }
+  .brow .bar { grid-column: 1 / -1; grid-row: 2; }
+  .brow .num { grid-column: 2; grid-row: 1; }
+  .rrow { grid-template-columns: minmax(0, 1fr); padding: 14px 18px; }
+  .rrow.head { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .focus { animation: none; }
+}
+</style>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Refugee Lens home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="16" cy="16" r="13"/><path d="M16 3l6 10.4M29 16H17M22.5 26.8l-6-10.4M9.5 26.8L15.5 16.4M3 16h12M9.5 5.2l6 10.4" stroke-linecap="round"/></svg>
+      Refugee Lens
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">The gap</a>
+      <a href="#work">What we do</a>
+      <a href="#pilot">Pilot</a>
+      <a href="#budget">Budget</a>
+      <a href="#impact">Impact</a>
+      <a href="#support">Get involved</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="finder">
+        <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+        <div class="readout mono">
+          <span class="rec">Pilot proposal</span>
+          <span>Kakuma Refugee Camp, Kenya</span>
+        </div>
+        <div class="hero-main">
+          <div class="focus" aria-hidden="true"></div>
+          <h1>Refugee <span>Lens</span></h1>
+          <p class="tagline">Photography for Opportunity, Inclusion and Empowerment</p>
+          <p class="lede">Empowering refugee youth through photography, digital storytelling and entrepreneurship, so a creative skill can become a way to learn, earn and be seen.</p>
+          <div class="actions">
+            <a class="btn primary" href="#support">Support the pilot</a>
+            <a class="btn ghost" href="#about">Read the plan</a>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>20</b><span class="mono">Refugee youth</span></div>
+          <div class="stat"><b>3</b><span class="mono">Month pilot</span></div>
+          <div class="stat"><b>5+</b><span class="mono">Businesses photographed</span></div>
+          <div class="stat"><b>1</b><span class="mono">Community exhibition</span></div>
+          <div class="stat"><b>KES 275,000</b><span class="mono">Funding request</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap two">
+      <div class="sec-head" style="margin:0">
+        <span class="label">The gap</span>
+        <h2>Talent is already in the camp. The tools and the market are not.</h2>
+      </div>
+      <div class="stack">
+        <p>Many young people in Kakuma have creative talent but lack the resources, training, mentorship and platforms to develop it. Unemployment, poverty and unequal access to economic opportunities keep skills out of reach, and so do limited vocational training and digital skills gaps.</p>
+        <p>Photography is an accessible creative and professional skill. With training, young people can document stories, advertise businesses, offer services, build portfolios and explore self-employment. Without equipment, mentorship and customers, those opportunities stay closed.</p>
+        <p>Refugee Lens gives refugee youth practical photography and digital storytelling training, and connects them with partners who can turn that skill into work.</p>
+        <div class="chips" aria-label="Barriers the project addresses">
+          <span class="chip">Unemployment</span><span class="chip">Poverty</span><span class="chip">Few vocational courses</span><span class="chip">Digital skills gaps</span><span class="chip">Unequal access to work</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="goal">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Goal</span>
+        <p class="goal">To empower refugee youth in Kakuma Refugee Camp through photography skills, digital storytelling and entrepreneurship, promoting education, economic opportunities, equality and partnerships.</p>
+      </div>
+      <ol class="objectives">
+        <li>Train refugee youth in basic photography, photo editing and digital storytelling.</li>
+        <li>Develop entrepreneurial skills that help participants turn photography into income-generating activities.</li>
+        <li>Promote the talents, creativity, dignity and positive stories of refugee communities.</li>
+        <li>Support refugee-owned businesses through product and promotional photography.</li>
+        <li>Establish partnerships with NGOs, community organisations, businesses and educational institutions.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">What we do</span>
+        <h2>Five activities, from first camera to first client.</h2>
+      </div>
+      <div class="frames">
+        <article class="frame">
+          <div class="label"><span>Train</span></div>
+          <h3>Photography training</h3>
+          <p>Camera basics, composition, lighting, portraits and documentary photography.</p>
+        </article>
+        <article class="frame">
+          <div class="label"><span>Edit</span></div>
+          <h3>Digital editing and storytelling</h3>
+          <p>Basic photo editing, digital organisation, visual storytelling and ethical photography.</p>
+        </article>
+        <article class="frame">
+          <div class="label"><span>Earn</span></div>
+          <h3>Business and entrepreneurship</h3>
+          <p>How to price photography services, market yourself, talk to customers and promote products.</p>
+        </article>
+        <article class="frame">
+          <div class="label"><span>Exhibit</span></div>
+          <h3>Community photography exhibition</h3>
+          <p>A public display of talents, community life, solutions, livelihoods and education.</p>
+        </article>
+        <article class="frame">
+          <div class="label"><span>Connect</span></div>
+          <h3>Partnerships and mentorship</h3>
+          <p>Introductions to local photographers, NGOs, businesses, community leaders and potential clients.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="who">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Who it is for</span>
+        <h2>Young people first, then the community around them.</h2>
+      </div>
+      <div class="two">
+        <div class="col">
+          <h3>Primary beneficiaries</h3>
+          <ul class="plain">
+            <li>Unemployed refugee youth</li>
+            <li>Young refugees with limited access to digital training</li>
+            <li>Young people interested in creative skills and entrepreneurship</li>
+            <li>Young women and other youth who face barriers to skills and opportunities</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Secondary beneficiaries</h3>
+          <ul class="plain">
+            <li>Refugee-owned small businesses</li>
+            <li>Community organisations and schools</li>
+            <li>Humanitarian organisations</li>
+            <li>The wider refugee community, through awareness and storytelling</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">The pilot starts with <b>20 refugee youth</b> in its first training cycle. The number can change with funding, equipment and available training resources.</p>
+    </div>
+  </section>
+
+  <section id="pilot">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Pilot plan</span>
+        <h2>Three months, from recruitment to exhibition.</h2>
+      </div>
+      <div class="strip">
+        <div class="reel">
+          <div class="holes" aria-hidden="true"></div>
+          <span class="label">Month 1</span>
+          <h3>Set up</h3>
+          <p>Participant recruitment, community engagement, partnership outreach and procurement of training materials.</p>
+        </div>
+        <div class="reel">
+          <div class="holes" aria-hidden="true"></div>
+          <span class="label">Month 2</span>
+          <h3>Learn and practise</h3>
+          <p>Photography training, editing, digital storytelling, mentorship and practical exercises.</p>
+        </div>
+        <div class="reel">
+          <div class="holes" aria-hidden="true"></div>
+          <span class="label">Month 3</span>
+          <h3>Launch</h3>
+          <p>Business skills training, portfolio development, community exhibition, evaluation and networking.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sdgs">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Global goals</span>
+        <h2>Aligned with four Sustainable Development Goals.</h2>
+      </div>
+      <div class="sdgs">
+        <article class="sdg"><div class="n">4</div><h3>Quality Education</h3><p>Practical digital learning, photography training, mentorship and creative skills development.</p></article>
+        <article class="sdg"><div class="n">8</div><h3>Decent Work and Economic Growth</h3><p>Employable skills, self-employment, freelance services and entrepreneurship.</p></article>
+        <article class="sdg"><div class="n">10</div><h3>Reduced Inequalities</h3><p>Inclusion, refugee talent, equal opportunities and positive representation.</p></article>
+        <article class="sdg"><div class="n">17</div><h3>Partnerships for the Goals</h3><p>Collaboration with NGOs, businesses, educational institutions and community organisations.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="budget">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Budget</span>
+        <h2>KES 275,000 for the full pilot.</h2>
+        <p class="muted">Estimated cost for 20 participants over three months. These are planning estimates, not supplier quotations. Bars are drawn to the same scale.</p>
+      </div>
+      <div class="budget">
+        <div class="bgroup">
+          <header><h3>Equipment</h3><span class="num">KES 160,000</span></header>
+          <div class="brow"><span>4 entry-level digital cameras</span><div class="bar"><i style="width:100%"></i></div><span class="num">80,000</span></div>
+          <div class="brow"><span>2 laptops for editing and training</span><div class="bar"><i style="width:75%"></i></div><span class="num">60,000</span></div>
+          <div class="brow"><span>4 memory cards and camera accessories</span><div class="bar"><i style="width:15%"></i></div><span class="num">12,000</span></div>
+          <div class="brow"><span>4 camera bags and protective equipment</span><div class="bar"><i style="width:10%"></i></div><span class="num">8,000</span></div>
+        </div>
+        <div class="bgroup">
+          <header><h3>Training and people</h3><span class="num">KES 58,000</span></header>
+          <div class="brow"><span>Photography and editing training</span><div class="bar"><i style="width:37.5%"></i></div><span class="num">30,000</span></div>
+          <div class="brow"><span>Trainer and mentor facilitation</span><div class="bar"><i style="width:25%"></i></div><span class="num">20,000</span></div>
+          <div class="brow"><span>Training materials and stationery</span><div class="bar"><i style="width:10%"></i></div><span class="num">8,000</span></div>
+        </div>
+        <div class="bgroup">
+          <header><h3>Running the programme</h3><span class="num">KES 37,000</span></header>
+          <div class="brow"><span>Community exhibition and printing</span><div class="bar"><i style="width:15%"></i></div><span class="num">12,000</span></div>
+          <div class="brow"><span>Project coordination and monitoring</span><div class="bar"><i style="width:12.5%"></i></div><span class="num">10,000</span></div>
+          <div class="brow"><span>Local transport and logistics</span><div class="bar"><i style="width:12.5%"></i></div><span class="num">10,000</span></div>
+          <div class="brow"><span>Internet and digital communication</span><div class="bar"><i style="width:6.25%"></i></div><span class="num">5,000</span></div>
+        </div>
+        <div class="bgroup">
+          <header><h3>Contingency</h3><span class="num">KES 20,000</span></header>
+          <div class="brow"><span>Contingency</span><div class="bar"><i style="width:25%"></i></div><span class="num">20,000</span></div>
+        </div>
+        <div class="total"><span class="label">Total request</span><b>KES 275,000</b></div>
+        <p class="scale">The budget can change with donated equipment, volunteer trainers, partnerships and real market quotations. Shared equipment could let the project reach more participants for less money.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="impact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Expected results</span>
+        <h2>What the pilot aims to show.</h2>
+        <p class="muted">These are proposed targets, not guaranteed results.</p>
+      </div>
+      <div class="rows">
+        <div class="rrow head"><div>Expected result</div><div>Proposed indicator</div></div>
+        <div class="rrow"><b>Youth acquire photography skills</b><span>20 youth complete the basic training.</span></div>
+        <div class="rrow"><b>Youth develop digital skills</b><span>Participants demonstrate basic photo editing and portfolio creation.</span></div>
+        <div class="rrow"><b>Youth gain business skills</b><span>Participants develop simple plans for selling photography services.</span></div>
+        <div class="rrow"><b>Refugee businesses gain visibility</b><span>At least 5 local businesses receive promotional photography support during the pilot.</span></div>
+        <div class="rrow"><b>Community awareness increases</b><span>At least 1 community photography exhibition is organised.</span></div>
+        <div class="rrow"><b>Partnerships are strengthened</b><span>Working relationships with potential partners and mentors.</span></div>
+        <div class="rrow"><b>Economic opportunities are explored</b><span>Participants begin offering photography services or pursue further training and opportunities.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="after">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">After the pilot</span>
+        <h2>Built to keep going once the funding ends.</h2>
+      </div>
+      <div class="cols3">
+        <article class="card"><h3>Income generation</h3><p>Participants offer portrait, event and product photography services.</p></article>
+        <article class="card"><h3>Equipment sharing</h3><p>Cameras and laptops are shared responsibly among trainees for continued practice.</p></article>
+        <article class="card"><h3>Mentorship</h3><p>Experienced photographers and creative professionals offer advice, training and opportunities.</p></article>
+        <article class="card"><h3>Business partnerships</h3><p>Local shops and small businesses become potential clients.</p></article>
+        <article class="card"><h3>Community training</h3><p>Graduates share what they learned with other young people.</p></article>
+        <article class="card"><h3>Digital portfolio</h3><p>Participants build portfolios and promote their work on social media and online platforms.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="accountability">
+    <div class="wrap two">
+      <div class="stack">
+        <span class="label">Monitoring and evaluation</span>
+        <h2>How progress is checked.</h2>
+        <ul class="plain mgrid">
+          <li>Attendance records and participant registration</li>
+          <li>Pre-training and post-training assessments</li>
+          <li>Review of photographs from practical training</li>
+          <li>Participant portfolios</li>
+          <li>Feedback from participants, trainers and partners</li>
+          <li>Records of businesses supported and services offered</li>
+          <li>Exhibition attendance and community feedback</li>
+          <li>Follow-up on whether participants keep practising or earning income</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <span class="label">Risks and how we handle them</span>
+        <div class="rows">
+          <div class="rrow"><b>Lack of equipment</b><span>Share equipment, seek donations and work with photography professionals.</span></div>
+          <div class="rrow"><b>Limited funding</b><span>Start with a small pilot and seek additional partners.</span></div>
+          <div class="rrow"><b>Limited employment opportunities</b><span>Encourage self-employment, local business services and online portfolios.</span></div>
+          <div class="rrow"><b>Participants dropping out</b><span>Flexible schedules and supportive mentorship.</span></div>
+          <div class="rrow"><b>Privacy and safety concerns</b><span>Informed consent and ethical photography practice.</span></div>
+          <div class="rrow"><b>Equipment damage or theft</b><span>Use guidelines, inventory records and safe storage.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="support">
+    <div class="wrap ask">
+      <div class="stack">
+        <span class="label">Get involved</span>
+        <h2>Help put a camera in a young person's hands.</h2>
+        <p>Refugee Lens is looking for humanitarian organisations, NGOs, educational institutions, local businesses, photography professionals and community supporters. We are seeking:</p>
+        <ul class="plain">
+          <li>Financial support to buy photography and digital training equipment</li>
+          <li>Experienced photographers to volunteer as trainers and mentors</li>
+          <li>Organisations willing to host exhibitions or showcase refugee photography</li>
+          <li>Local businesses willing to give trainees practical opportunities</li>
+          <li>Partners who can support future employment, training and entrepreneurship</li>
+        </ul>
+      </div>
+      <aside class="fund">
+        <span class="label">Funding request</span>
+        <b>KES 275,000</b>
+        <p>To support a pilot photography and digital empowerment project for 20 refugee youth in Kakuma Refugee Camp.</p>
+        <p class="mono" style="opacity:.7">Contact details will be added here.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b class="mono">Refugee Lens</b>
+    <p>Photography for Opportunity, Inclusion and Empowerment. A proposed community-based youth empowerment and livelihood initiative for refugee youth in Kakuma Refugee Camp, Kenya.</p>
+    <p>Budget figures are planning estimates, and results are proposed targets, not guarantees.</p>
+  </div>
+</footer>
+
+</body></html>
